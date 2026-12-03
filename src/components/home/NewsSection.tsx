@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { newsItems as allNewsItems } from "@/pages/News";
+import { newsItems as allNewsItems, isAppRoute } from "@/pages/News";
 import { publications } from "@/pages/Publications";
 import { getPaperThumbnail } from "@/components/PDFThumbnail";
 import { CategoryTag } from "@/components/brand/Tags";
@@ -10,8 +10,8 @@ const newsItems = allNewsItems.slice(0, 8);
 const recentPapers = publications.slice(0, 6);
 
 const SmartLink = ({ url, className, children }: { url: string; className?: string; children: React.ReactNode }) =>
-  url.startsWith("http") ? (
-    <a href={url} target="_blank" rel="noopener noreferrer" className={className}>
+  !isAppRoute(url) ? (
+    <a href={url} {...(url.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={className}>
       {children}
     </a>
   ) : (

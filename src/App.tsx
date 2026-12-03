@@ -34,6 +34,7 @@ import News from "./pages/News";
 import ICLR2026 from "./pages/news/ICLR2026";
 import Icml2026 from "./pages/news/Icml2026";
 import Icml2026Lab from "./pages/news/Icml2026Lab";
+import Neurips2026Lab from "./pages/news/Neurips2026Lab";
 import Macroscopic2026 from "./pages/news/macroscopic2026";
 import Neurips2026 from "./pages/news/Neurips2026";
 import SnsfProjectGrant2026 from "./pages/news/SnsfProjectGrant2026";
@@ -68,6 +69,7 @@ const App = () => (
           <Route path="/news/iclr2026" element={<ICLR2026 />} />
           <Route path="/news/macroscopic2026" element={<Macroscopic2026 />} />
           <Route path="/news/neurips-2026" element={<Neurips2026 />} />
+          <Route path="/news/neurips-2026-lab" element={<Neurips2026Lab />} />
           <Route path="/news/snsf-project-grant-2026" element={<SnsfProjectGrant2026 />} />
           <Route path="/news/erc-starting-grant-2026" element={<ErcStartingGrant2026 />} />
           <Route path="/news/phd-postdoc-diffusion-llm-2026" element={<PhdPostdocDiffusionLLM2026 />} />

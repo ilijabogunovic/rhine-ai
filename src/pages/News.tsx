@@ -5,7 +5,24 @@ import Reveal from "@/components/brand/Reveal";
 import { CategoryTag } from "@/components/brand/Tags";
 import { renderMathText } from "@/lib/mathText";
 
+// Standalone pages under public/blog/ are served outside the React app, so they need a full page load.
+export const isAppRoute = (url: string) => !url.startsWith("http") && !url.startsWith("/blog/");
+
 export const newsItems: { date: string; title: string; excerpt: string; type: string; url: string; highlight?: boolean }[] = [
+  {
+    date: "December 2026",
+    title: "Rhine AI Lab at NeurIPS 2026 🇦🇺 🇫🇷",
+    excerpt: "Rhine AI Lab will be at NeurIPS 2026 in the Sydney and Paris venues, with five main-conference and five workshop papers, including a spotlight talk, on diffusion language models, LLM post-training and alignment, planning benchmarks, curriculum learning, and multi-agent world models. Come find us at our posters and talks!",
+    type: "Conference",
+    url: "/news/neurips-2026-lab"
+  },
+  {
+    date: "November 2026",
+    title: "Bench the Weights: Can AI Agents Debug Neural Networks?",
+    excerpt: "We introduce Bench the Weights, a benchmark that tests whether AI agents can debug neural networks directly in weight space. In 42 pretrained networks with hidden, targeted bugs, the best of 19 frontier models, GPT-6.2 Astra, recovers 80% of the lost performance on average, while most models recover between 10% and 38%.",
+    type: "Preprint",
+    url: "https://arxiv.org/abs/2611.37936"
+  },
   {
     date: "November 2026",
     title: "PhD and Postdoc Positions in Recursive Self-Improvement",
@@ -202,7 +219,8 @@ const News = () => {
               {newsItems
                 .filter((n) => yearOf(n.date) === year)
                 .map((item) => {
-                  const isInternal = !item.url.startsWith("http");
+                  const isInternal = isAppRoute(item.url);
+                  const isExternal = item.url.startsWith("http");
                   const inner = (
                     <article className="grid gap-x-10 gap-y-2 py-7 sm:grid-cols-[11rem_1fr]">
                       <div className="t-1 text-ink-soft">
@@ -224,7 +242,11 @@ const News = () => {
                           {inner}
                         </Link>
                       ) : (
-                        <a href={item.url} target="_blank" rel="noopener noreferrer" className="group block px-0 sm:px-6">
+                        <a
+                          href={item.url}
+                          {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                          className="group block px-0 sm:px-6"
+                        >
                           {inner}
                         </a>
                       )}
