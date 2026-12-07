@@ -82,7 +82,7 @@ const BasilPeek = () => {
 
   return (
     <div
-      className="basil-peek pointer-events-none absolute bottom-[38.4%] left-[2.5%] z-10 hidden aspect-[1274/340] w-[12%] sm:block"
+      className="basil-peek pointer-events-none absolute bottom-[38.4%] left-[2.5%] z-10 aspect-[1274/340] w-[12%]"
       data-phase={phase}
     >
       {/* Basil stands behind the bush, on the quay; the clip cuts it at the top of the wall, so it
@@ -142,7 +142,7 @@ const BasilPeek = () => {
         onMouseEnter={popUp}
         onFocus={popUp}
         onClick={() => setTeaser(true)}
-        className="pointer-events-auto absolute inset-0 cursor-pointer rounded-full"
+        className="pointer-events-auto absolute -inset-3 cursor-pointer rounded-full sm:inset-0"
       />
 
       <BasilTeaser open={teaser} onClose={closeTeaser} />

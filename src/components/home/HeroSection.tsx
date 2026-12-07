@@ -39,7 +39,10 @@ const HeroSection = () => {
   return (
   <section aria-labelledby="hero-title">
     {/* The Rhine at Basel, one illustration per lab colour; only the current one is loaded */}
-    <div className="relative h-[12rem] overflow-hidden sm:aspect-[4/1] sm:h-auto">
+    {/* The green picture is shown whole on phones, scaled down rather than cropped, so the quay and Basil's bush stay in it */}
+    <div
+      className={`relative overflow-hidden sm:aspect-[4/1] sm:h-auto ${theme === "green" ? "aspect-[3000/739]" : "h-[12rem]"}`}
+    >
       <picture key={theme}>
         <source srcSet={getImagePath(header.webp)} type="image/webp" />
         <img
