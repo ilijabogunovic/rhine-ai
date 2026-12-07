@@ -3,6 +3,8 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Reveal from "@/components/brand/Reveal";
 import { getImagePath } from "@/utils/imageUtils";
 import { openOpenings } from "@/data/openings";
+import { useTheme, type ThemeId } from "@/lib/theme";
+import BasilPeek from "@/components/home/BasilPeek";
 
 const acronym = [
   ["R", "easoning, "],
@@ -12,22 +14,49 @@ const acronym = [
   ["E", "xploration"],
 ];
 
+const HEADERS: Record<ThemeId, { webp: string; img: string; width: number; height: number; position: string; alt: string }> = {
+  carmine: {
+    webp: "/rhine-ai-header-sunset.webp",
+    img: "/rhine-ai-header-sunset.png",
+    width: 6688,
+    height: 2229,
+    position: "object-top",
+    alt: "Illustration of the Rhine in Basel with the Mittlere Brücke and the Münster at sunset",
+  },
+  green: {
+    webp: "/rhine-ai-header-basil.webp",
+    img: "/rhine-ai-header-basil.jpg",
+    width: 3000,
+    height: 739,
+    position: "object-center",
+    alt: "Illustration of the Rhine in Basel with the Mittlere Brücke and the Münster on a summer day",
+  },
+};
+
 const HeroSection = () => {
+  const { theme } = useTheme();
+  const header = HEADERS[theme];
   return (
   <section aria-labelledby="hero-title">
-    {/* The Rhine at Basel at sunset */}
+    {/* The Rhine at Basel, one illustration per lab colour; only the current one is loaded */}
     <div className="relative h-[12rem] overflow-hidden sm:aspect-[4/1] sm:h-auto">
-      <picture>
-        <source srcSet={getImagePath("/rhine-ai-header-sunset.webp")} type="image/webp" />
+      <picture key={theme}>
+        <source srcSet={getImagePath(header.webp)} type="image/webp" />
         <img
-          src={getImagePath("/rhine-ai-header-sunset.png")}
-          alt="Illustration of the Rhine in Basel with the Mittlere Brücke and the Münster"
-          width={6688}
-          height={2229}
-          className="hero-image absolute inset-0 h-full w-full object-cover object-top"
+          src={getImagePath(header.img)}
+          alt={header.alt}
+          width={header.width}
+          height={header.height}
+          className={`hero-image absolute inset-0 h-full w-full object-cover ${header.position}`}
           {...{ fetchpriority: "high" }}
         />
       </picture>
+      {/* Same entrance zoom as the picture, so the bush stays put on the quay */}
+      {theme === "green" && (
+        <div className="hero-image pointer-events-none absolute inset-0">
+          <BasilPeek />
+        </div>
+      )}
     </div>
 
     <div className="wrap pb-16 pt-14 sm:pb-20 sm:pt-20">

@@ -98,6 +98,37 @@
   }
 }
 
+/* Green version of the mark, picked in the top bar (src/lib/theme.tsx). It comes before dark mode,
+   so dark mode's grounds still win and only the accents are re-set for green below. */
+@layer base {
+  html[data-theme="green"] {
+    --mark-light: #cfddcb;
+    --mark-accent: #1e5c3a;
+    --carmine: #1e5c3a;
+    --carmine-deep: #164a2e;
+    --beige: #cfddcb;
+    --paper-2: #e5ece2;
+    --primary: 147 51% 24%;
+    --accent-vibrant: 147 51% 24%;
+    --ring: 147 51% 24%;
+    --accent: 107 20% 83%;
+    --card: 104 18% 91%;
+    --secondary: 104 18% 91%;
+    --muted: 104 18% 91%;
+    --border: 107 20% 83%;
+    --input: 107 20% 83%;
+  }
+  html[data-mode="dark"][data-theme="green"] {
+    --carmine: #79c49a;
+    --carmine-deep: #9bd6b4;
+    --paper-2: #1a201c;
+    --beige: #2e3a31;
+    --primary: 146 39% 62%;
+    --accent-vibrant: 146 39% 62%;
+    --ring: 146 39% 62%;
+  }
+}
+
 /* Dark mode: a warm near-black ground; accents are lifted so text in them stays readable */
 @layer base {
   html[data-mode="dark"] {

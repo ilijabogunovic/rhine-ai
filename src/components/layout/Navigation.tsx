@@ -24,8 +24,11 @@ const Navigation = () => {
     <header className="fixed inset-x-0 top-0 z-50 bg-paper">
       <nav className="wrap flex h-16 items-center justify-between gap-6" aria-label="Main">
         <Link to="/" className="group flex min-w-0 items-center gap-3" aria-label="Rhine AI Lab, home">
-          <Mark className="h-9 w-9 shrink-0 transition-transform duration-300 ease-out group-hover:-rotate-6" />
-          <span className="whitespace-nowrap font-display text-[1.375rem] leading-none text-ink">
+          {/* data-nav-*: where the opening animation (SplashIntro) lands the mark and the name */}
+          <span data-nav-mark className="shrink-0">
+            <Mark className="h-9 w-9 transition-transform duration-300 ease-out group-hover:-rotate-6" />
+          </span>
+          <span data-nav-name className="whitespace-nowrap font-display text-[1.375rem] leading-none text-ink">
             <span className="font-semibold">Rhine AI</span>{" "}
             <span className="text-ink-muted">Lab</span>
           </span>

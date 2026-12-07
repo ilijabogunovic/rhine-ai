@@ -24,9 +24,10 @@ export const Mark = ({ className, fills, title = "Rhine AI Lab" }: MarkProps) =>
   const f = { west: "var(--mark-light)", east: "var(--mark-light)", river: "var(--mark-accent)", ...fills };
   return (
     <svg viewBox="120 120 627 620" className={className} role="img" aria-label={title}>
-      <path d={MARK_PATHS.west} fill={f.west} />
-      <path d={MARK_PATHS.east} fill={f.east} />
-      <path d={MARK_PATHS.river} fill={f.river} />
+      {/* Fills as styles, so a colour change fades: west bank, then the river, then the east bank */}
+      <path d={MARK_PATHS.west} style={{ fill: f.west, transition: "fill 900ms ease" }} />
+      <path d={MARK_PATHS.east} style={{ fill: f.east, transition: "fill 900ms ease 300ms" }} />
+      <path d={MARK_PATHS.river} style={{ fill: f.river, transition: "fill 900ms ease 150ms" }} />
     </svg>
   );
 };
