@@ -36,7 +36,6 @@
         var m = localStorage.getItem('rhine-mode');
         var dark = m === 'dark' || ((!m || m === 'auto') && window.matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.dataset.mode = dark ? 'dark' : 'light';
-        if (localStorage.getItem('rhine-theme') === 'carmine') document.documentElement.dataset.theme = 'carmine';
       } catch (e) {}
     </script>
     <div id="root"></div>

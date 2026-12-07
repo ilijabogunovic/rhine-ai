@@ -63,8 +63,13 @@ interface ThemeState {
   dark: boolean;
 }
 
-/** Green for now, while Basil is coming; the carmine version stays available in the picker. */
+/** Green for now, while Basil is coming. */
 export const DEFAULT_THEME: ThemeId = "green";
+/**
+ * Whether visitors can switch the lab colour in the top bar. Off for now: the site is green only.
+ * The carmine version (colours, header, icons) is kept; set this to true to offer it again.
+ */
+export const COLOUR_CHOICE = false;
 
 const ThemeContext = createContext<ThemeState>({
   theme: DEFAULT_THEME,
@@ -79,7 +84,7 @@ const prefersDark = () => window.matchMedia?.("(prefers-color-scheme: dark)").ma
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   const [theme, setThemeState] = useState<ThemeId>(() => {
     const v = read(THEME_KEY);
-    return isThemeId(v) ? v : DEFAULT_THEME;
+    return COLOUR_CHOICE && isThemeId(v) ? v : DEFAULT_THEME;
   });
   const [mode, setModeState] = useState<Mode>(() => {
     const v = read(MODE_KEY);

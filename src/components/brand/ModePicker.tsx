@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Moon, Sun, SunMoon } from "lucide-react";
 import { Mark } from "@/components/brand/Motif";
-import { THEMES, useTheme, type Mode, type ThemeId } from "@/lib/theme";
+import { COLOUR_CHOICE, THEMES, useTheme, type Mode, type ThemeId } from "@/lib/theme";
 
 const MODES: { id: Mode; label: string; icon: typeof Sun }[] = [
   { id: "light", label: "Light", icon: Sun },
@@ -48,7 +48,7 @@ const ModePicker = () => {
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         aria-controls={panelId}
-        aria-label="Change the lab's colour and light or dark mode"
+        aria-label={COLOUR_CHOICE ? "Change the lab's colour and light or dark mode" : "Switch between light and dark mode"}
         className="group grid h-10 w-10 place-items-center rounded-full text-ink transition-colors hover:bg-paper-2 hover:text-carmine"
       >
         <Current
@@ -64,6 +64,8 @@ const ModePicker = () => {
           id={panelId}
           className="mode-panel absolute right-0 top-full z-50 mt-2 w-[17rem] rounded-2xl bg-paper p-3 text-ink shadow-[0_18px_40px_-12px_rgb(0_0_0/0.28)]"
         >
+          {COLOUR_CHOICE && (
+            <>
           <p className="t-1 px-1 font-semibold" id={`${panelId}-colour`}>
             Lab colour
           </p>
@@ -89,8 +91,10 @@ const ModePicker = () => {
               );
             })}
           </div>
+            </>
+          )}
 
-          <p className="t-1 mt-4 px-1 font-semibold" id={`${panelId}-mode`}>
+          <p className={`t-1 px-1 font-semibold ${COLOUR_CHOICE ? "mt-4" : ""}`} id={`${panelId}-mode`}>
             Mode
           </p>
           <div role="radiogroup" aria-labelledby={`${panelId}-mode`} className="mt-2 grid grid-cols-3 gap-1 rounded-full bg-paper-2 p-1">
