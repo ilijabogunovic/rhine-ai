@@ -11,6 +11,13 @@ export const isAppRoute = (url: string) => !url.startsWith("http") && !url.start
 export const newsItems: { date: string; title: string; excerpt: string; type: string; url: string; highlight?: boolean }[] = [
   {
     date: "December 2026",
+    title: "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
+    excerpt: "We release Basil 1B, Switzerland's first diffusion language model built for reasoning, trained from scratch on 89 billion tokens. It averages 51% on GSM8K, MATH-500, MBPP and HumanEval, level with Gemma-3-1B. Read the blog post and get the weights on Hugging Face.",
+    type: "Announcement",
+    url: "/news/basil-1b"
+  },
+  {
+    date: "December 2026",
     title: "Rhine AI Lab at NeurIPS 2026 🇦🇺 🇫🇷",
     excerpt: "Rhine AI Lab will be at NeurIPS 2026 in the Sydney and Paris venues, with five main-conference and five workshop papers, including a spotlight talk, on diffusion language models, LLM post-training and alignment, planning benchmarks, curriculum learning, and multi-agent world models. Come find us at our posters and talks!",
     type: "Conference",

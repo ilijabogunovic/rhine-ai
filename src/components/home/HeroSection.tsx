@@ -94,13 +94,13 @@ const HeroSection = () => {
           generative AI to drive novel discoveries and build robust, intelligent systems for real-world challenges.
         </p>
       </Reveal>
-        {/* Featured release: the latest blog post and its leaderboard */}
+        {/* Featured release: Basil 1B and its weights */}
         <div className="mt-12 flex flex-col gap-6 rounded-3xl bg-paper-2 p-7 sm:mt-14 sm:flex-row sm:items-center sm:gap-8 sm:px-9 sm:py-7">
           <img
-            src={getImagePath("/blog/bench-the-weights/logo.png")}
+            src={getImagePath("/basil-logo.svg")}
             alt=""
-            width={320}
-            height={320}
+            width={512}
+            height={512}
             className="h-20 w-20 shrink-0 sm:h-24 sm:w-24"
           />
           <div className="min-w-0 flex-1">
@@ -111,22 +111,22 @@ const HeroSection = () => {
               >
                 !
               </span>
-              New on the research blog
+              Just released
             </span>
-            <a href="/blog/bench-the-weights/" className="t-3 mt-2 block font-display font-semibold text-ink transition-colors hover:text-carmine">
-              Bench the Weights: Can AI Agents Debug Neural Networks?
+            <a href="https://basil.rhinelab.ai" className="t-3 mt-2 block font-display font-semibold text-ink transition-colors hover:text-carmine">
+              Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training
             </a>
             <span className="t-1 mt-2 block text-ink-soft">
-              19 models from seven labs try to find and fix hidden bugs in the weights of 42 networks, without gradients.
+              Trained from scratch on 89 billion tokens, at least 22 times less data than any model we compared it with, and level with Gemma-3-1B on math and code.
             </span>
           </div>
           <div className="flex shrink-0 flex-wrap gap-3 sm:flex-col">
-            <a href="/blog/bench-the-weights/" className="btn group">
+            <a href="https://basil.rhinelab.ai" className="btn group">
               Read the post
               <ArrowRight strokeWidth={2.25} className="arrow h-4 w-4" />
             </a>
-            <a href="https://benchtheweights.com" target="_blank" rel="noopener noreferrer" className="btn btn-quiet bg-paper hover:bg-beige">
-              Leaderboard
+            <a href="https://huggingface.co/collections/Rhine-AI/basil" target="_blank" rel="noopener noreferrer" className="btn btn-quiet bg-paper hover:bg-beige">
+              Weights
               <ArrowUpRight strokeWidth={2.25} className="h-4 w-4" />
             </a>
           </div>

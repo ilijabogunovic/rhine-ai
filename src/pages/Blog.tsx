@@ -5,6 +5,15 @@ import { renderMathText } from "@/lib/mathText";
 
 const blogPosts = [
   {
+    date: "December 2026",
+    title: "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
+    author: "Andrea Miele, Robin Faro, Riccardo Tripodi, Kimon Protopapas, Aurélien Lucchi, and Ilija Bogunovic",
+    excerpt: "Basil 1B is Switzerland's first diffusion language model built for reasoning, a looped block uniform diffusion model trained from scratch on 89 billion tokens, at least 22 times less data than any model we compared it with. It averages 51% on GSM8K, MATH-500, MBPP and HumanEval, level with Gemma-3-1B, and generates 1,185 tokens per second on one H200.",
+    readTime: "12 min read",
+    category: "Technical",
+    url: "https://basil.rhinelab.ai"
+  },
+  {
     date: "November 2026",
     title: "Bench the Weights: Can AI Agents Debug Neural Networks?",
     author: "Robin Faro, Antonio Lopardo, Andrea Miele, Aurélien Lucchi, and Ilija Bogunovic",
